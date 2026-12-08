@@ -1,0 +1,32 @@
+HKCR
+{
+	Polygon.PolyCtl.1 = s 'PolyCtl class'
+	{
+		CLSID = s '{42031631-2373-4883-ac00-44671f5ee278}'
+	}
+	Polygon.PolyCtl = s 'PolyCtl class'
+	{		
+		CurVer = s 'Polygon.PolyCtl.1'
+	}
+	NoRemove CLSID
+	{
+		ForceRemove {42031631-2373-4883-ac00-44671f5ee278} = s 'PolyCtl class'
+		{
+			ProgID = s 'Polygon.PolyCtl.1'
+			VersionIndependentProgID = s 'Polygon.PolyCtl'
+			ForceRemove Programmable
+			InprocServer32 = s '%MODULE%'
+			{
+				val ThreadingModel = s 'Apartment'
+			}
+			ForceRemove Control
+			ForceRemove 'ToolboxBitmap32' = s '%MODULE%, 106'
+			MiscStatus = s '0'
+			{
+			    '1' = s '%OLEMISC%'
+			}
+			TypeLib = s '{1c496a8a-0621-440b-9ffd-98a4d3e9f250}'
+			Version = s '1.0'
+		}
+	}
+}

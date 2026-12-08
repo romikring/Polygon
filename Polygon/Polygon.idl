@@ -1,0 +1,59 @@
+// Polygon.idl : IDL source for Polygon
+//
+
+// This file will be processed by the MIDL tool to
+// produce the type library (Polygon.tlb) and marshalling code.
+
+#include "olectl.h"
+import "oaidl.idl";
+import "ocidl.idl";
+
+[
+	object,
+	uuid(6d1fefec-1f3f-4e0e-8e8e-871b022b5bf8),
+	dual,
+	nonextensible,
+	pointer_default(unique)
+]
+interface IPolyCtl : IDispatch
+{
+	[propput, bindable, requestedit, id(DISPID_BORDERCOLOR)]
+	HRESULT BorderColor([in]OLE_COLOR clr);
+	[propget, bindable, requestedit, id(DISPID_BORDERCOLOR)]
+	HRESULT BorderColor([out, retval]OLE_COLOR* pclr);
+	[propput, bindable, requestedit, id(DISPID_FILLCOLOR)]
+	HRESULT FillColor([in]OLE_COLOR clr);
+	[propget, bindable, requestedit, id(DISPID_FILLCOLOR)]
+	HRESULT FillColor([out, retval]OLE_COLOR* pclr);
+	[propget, id(1), helpstring("Count of sides")] HRESULT Sides([out, retval] SHORT* pVal);
+	[propput, id(1), helpstring("Count of sides")] HRESULT Sides([in] SHORT newVal);
+};
+
+[
+	uuid(1c496a8a-0621-440b-9ffd-98a4d3e9f250),
+	version(1.0),
+]
+library PolygonLib
+{
+	importlib("stdole2.tlb");
+	[
+		uuid(649b0474-6cad-43d4-9665-a0bf1020c92d)
+	]
+	dispinterface _IPolyCtlEvents
+	{
+		properties:
+		methods:
+			[id(1), helpstring("Inside coords")] void ClickIn([in] LONG x,[in] LONG y);
+			[id(2), helpstring("Outside coords")] void ClickOut([in] LONG x, [in] LONG y);
+	};
+	[
+		uuid(42031631-2373-4883-ac00-44671f5ee278),
+		control
+	]
+	coclass PolyCtl
+	{
+		[default] interface IPolyCtl;
+		[default, source] dispinterface _IPolyCtlEvents;
+	};
+};
+
